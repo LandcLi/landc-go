@@ -4,3 +4,6 @@ demo.db
 
 # 日志
 *.log
+
+# go.work 的校验和由本地工具链生成，随模块缓存变化，不入库
+go.work.sum
