@@ -17,12 +17,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
-          go-version: "1.26.10"
+          # 版本只认 go.work 的 toolchain 行（完整理由见 tooling/check-go-version.sh）
+          go-version-file: go.work
           cache-dependency-path: |
             **/go.sum
             go.work.sum
+
+      # 覆盖 go.work ↔ Dockerfile ↔ 所有 workflow 三处的一致性 ——
+      # 「发布产物用的 Go」由 Dockerfile 决定，不是 go.work 那句声明。
+      - name: Go version consistency
+        run: bash tooling/check-go-version.sh
 
       - name: Run golangci-lint (all modules)
         run: |
@@ -38,9 +44,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
-          go-version: "1.26.10"
+          # 版本只认 go.work 的 toolchain 行（完整理由见 tooling/check-go-version.sh）
+          go-version-file: go.work
           cache-dependency-path: |
             **/go.sum
             go.work.sum
@@ -65,9 +72,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
-          go-version: "1.26.10"
+          # 版本只认 go.work 的 toolchain 行（完整理由见 tooling/check-go-version.sh）
+          go-version-file: go.work
           cache-dependency-path: |
             **/go.sum
             go.work.sum
@@ -90,9 +98,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
-          go-version: "1.26.10"
+          # 版本只认 go.work 的 toolchain 行（完整理由见 tooling/check-go-version.sh）
+          go-version-file: go.work
           cache-dependency-path: |
             **/go.sum
             go.work.sum

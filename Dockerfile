@@ -1,7 +1,7 @@
 # =============================================================================
 # Stage 1: Build
 # =============================================================================
-FROM golang:1.24-alpine AS builder
+FROM golang:1.26.11-alpine AS builder
 
 RUN apk add --no-cache gcc musl-dev
 
@@ -40,7 +40,7 @@ RUN cd frame && CGO_ENABLED=0 go build -o /build/landc ./cmd
 # =============================================================================
 # Stage 2: Dev image with hot-reload
 # =============================================================================
-FROM golang:1.24-alpine AS dev
+FROM golang:1.26.11-alpine AS dev
 
 RUN go install github.com/air-verse/air@latest
 
